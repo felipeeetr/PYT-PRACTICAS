@@ -1,50 +1,57 @@
 # Juego Matemático
 
-## Descripción
-Este proyecto es un juego inspirado en Wordle en el que el jugador debe adivinar una ecuación matemática oculta. En cada intento, el jugador propone una ecuación y el sistema proporciona retroalimentación mediante colores indicando qué números u operadores están en la posición correcta, cuáles existen pero están en otra posición y cuáles no pertenecen a la ecuación. El objetivo es descubrir la ecuación correcta antes de alcanzar el límite de intentos.
+Aplicación de escritorio desarrollada en Java que propone un reto matemático inspirado en la mecánica de Wordle. El objetivo es descubrir una ecuación oculta mediante intentos y retroalimentación visual.
 
-## Arquitectura del proyecto
+## Tecnologías
 
-El proyecto sigue el patrón MVC (Modelo-Vista-Controlador) y está gestionado con Maven.
+- **Java:** lógica y generación de ecuaciones.
+- **JavaFX:** interfaz gráfica.
+- **Maven:** gestión del proyecto y dependencias.
+- **JUnit:** pruebas unitarias.
 
-## Estructura principal
+## Arquitectura
 
-Controller: src/main/java/com/juegomatematico/controller/
-Gestiona la interacción entre la vista y el modelo, valida los intentos del jugador y actualiza la interfaz.
+El proyecto utiliza el patrón **Modelo-Vista-Controlador (MVC)** para separar la lógica del juego, la interfaz gráfica y el control de las interacciones.
 
-Model: src/main/java/com/juegomatematico/model/
-Contiene la lógica de negocio, incluyendo la generación de ecuaciones aleatorias y la verificación de intentos.
+| Componente | Responsabilidad |
+|---|---|
+| Model | Generación de ecuaciones y lógica matemática. |
+| View | Presentación de la interfaz mediante JavaFX. |
+| Controller | Gestión de intentos, validaciones e interacción entre modelo y vista. |
 
-View: src/main/java/com/juegomatematico/view/
-Maneja la interfaz gráfica con JavaFX, mostrando los intentos y la retroalimentación de colores.
+## Mecánica del juego
 
-Resources: src/main/resources/
-Archivos de configuración y recursos del proyecto.
+El reto se basa en descubrir una ecuación matemática oculta. La estructura definida utiliza los operadores `+`, `-` y `*`, con números dentro del rango de 1 a 12.
 
-Tests: src/test/java/com/juegomatematico/model/
-Pruebas unitarias con JUnit para validar el generador de ecuaciones y la lógica del juego.
+La retroalimentación visual está diseñada para indicar si los números y operadores coinciden con la solución y si se encuentran en la posición correcta.
 
-Maven: pom.xml
-Gestión de dependencias y configuración del proyecto.  
- 
+## Pruebas unitarias
 
-## Estructura de la ecuación
-Reglas:
-- Operadores permitidos: +, -, *
-- Números entre 1 y 12
-- La ecuación debe estar organizada en una estructura fija: _ + _ * _ - = x, donde _ son los números que va a ingresar el usuario y x es el resultado a adivinar.
+Se implementaron pruebas con JUnit para validar el generador de ecuaciones:
 
-## Funciones actuales del proyecto
+- Generación de ecuaciones válidas.
+- Verificación del resultado matemático.
+- Validación del rango permitido para los números.
 
-En esta versión, el proyecto es capaz de generar una ecuación aleatoria que respete las reglas del juego propuesto, esto en el archivo GeneradorEcuaciones.java
+## Estructura del proyecto
 
+```text
+PYT-PRACTICAS/
+├── proyecto/
+│   └── src/
+│       ├── main/
+│       │   ├── java/
+│       │   │   └── com/juegomatematico/
+│       │   │       ├── controller/
+│       │   │       ├── model/
+│       │   │       └── view/
+│       │   └── resources/
+│       └── test/
+│           └── java/
+│               └── com/juegomatematico/model/
+└── README.md
+```
 
-### Pruebas unitarias
+## Contexto
 
-Se implementaron pruebas unitarias con JUnit para validar el generador de ecuaciones.
-Las pruebas verifican que:
-
-* Se genere correctamente una ecuación.
-* El resultado matemático sea correcto según la operación `A + B * C - D`.
-* Los números generados estén dentro del rango permitido (1–12).
-
+Proyecto académico desarrollado en equipo como ejercicio de aplicación de Java, programación orientada a objetos, arquitectura MVC y pruebas unitarias.
